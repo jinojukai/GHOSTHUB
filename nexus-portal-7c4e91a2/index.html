@@ -1603,6 +1603,88 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
 #section-games .gh-reset-filter:active{transform:translateY(1px)!important}
 #section-games .gh-reset-filter:focus-visible{outline:2px solid #a5b4fc!important;outline-offset:3px!important}
 
+
+
+    /* GHOST HUB lobby polish: responsive layout, focus and reduced motion */
+    #enterGate {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: max(22px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+    }
+    #enterGate .lobby-center {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding: 22px 8px;
+    }
+    #enterGate .enter-title {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    #enterGate .lobby-subtitle {
+      max-width: min(88vw, 520px);
+      text-wrap: balance;
+    }
+    #enterGate .enter-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-width: min(250px, 82vw);
+      min-height: 52px;
+      padding: 14px 24px;
+      touch-action: manipulation;
+    }
+    #enterGate .enter-btn:focus-visible {
+      outline: 2px solid #c4b5fd;
+      outline-offset: 5px;
+    }
+    #enterGate .lobby-topline,
+    #enterGate .lobby-bottomline {
+      gap: 12px;
+      flex-wrap: wrap;
+      line-height: 1.6;
+    }
+    #enterGate .lobby-bottomline {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    @media (max-width: 520px) {
+      #enterGate .lobby-topline,
+      #enterGate .lobby-bottomline {
+        left: 18px;
+        right: 18px;
+        justify-content: center;
+        text-align: center;
+        letter-spacing: .09em;
+        font-size: 8px;
+      }
+      #enterGate .lobby-topline { top: max(18px, env(safe-area-inset-top)); }
+      #enterGate .lobby-bottomline { bottom: max(18px, env(safe-area-inset-bottom)); }
+      #enterGate .lobby-center { margin-top: 0; padding: 12px 4px; }
+      #enterGate .lobby-emblem { margin-bottom: 18px; }
+      #enterGate .enter-welcome { letter-spacing: .35em; }
+      #enterGate .enter-title { font-size: clamp(40px, 12vw, 64px); }
+      #enterGate .lobby-subtitle { font-size: 10px; letter-spacing: .16em; }
+      #enterGate .lobby-multiverse { opacity: .58; }
+    }
+    @media (max-height: 620px) {
+      #enterGate .lobby-emblem { margin-bottom: 10px; }
+      #enterGate .enter-welcome { margin-bottom: 8px; }
+      #enterGate .lobby-rule { margin-block: 10px; }
+      #enterGate .lobby-center { padding-block: 8px; }
+      #enterGate .lobby-bottomline { bottom: 10px; }
+      #enterGate .lobby-topline { top: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #enterGate *, #enterGate *::before, #enterGate *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
 </style>
 </head>
 <body>
