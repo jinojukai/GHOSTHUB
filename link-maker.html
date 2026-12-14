@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>GHOSTHUB LINK MAKER</title>
+<style>
+:root{color-scheme:dark;--bg:#080b14;--panel:#111827;--line:#263449;--text:#eef4ff;--muted:#9aabc2;--accent:#8b5cf6;--accent2:#22d3ee}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#1b2450 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
+main{width:min(100%,620px);background:#101827ed;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,38px);box-shadow:0 24px 80px #0008}
+.brand{font-size:12px;letter-spacing:.22em;color:var(--accent2);font-weight:800}h1{font-size:clamp(27px,6vw,42px);line-height:1.1;margin:12px 0}p{color:var(--muted);margin:0 0 26px}
+label{display:block;font-size:13px;font-weight:700;margin:18px 0 8px}
+input{width:100%;padding:15px 16px;border-radius:12px;border:1px solid var(--line);background:#080f1c;color:var(--text);font:inherit;outline:none}
+input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px #22d3ee22}
+button{width:100%;border:0;border-radius:12px;padding:15px 18px;margin-top:18px;background:linear-gradient(100deg,var(--accent),#4268ed);color:white;font:700 15px system-ui;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}
+.result{display:none;margin-top:22px;padding:16px;border:1px solid #285568;background:#0b1d29;border-radius:14px}.result.show{display:block}.result strong{display:block;margin-bottom:9px}.result a{color:var(--accent2);overflow-wrap:anywhere}.copy{background:#164e63;margin-top:12px}.error{min-height:22px;color:#fca5a5;font-size:13px;margin-top:8px}
+small{display:block;color:var(--muted);margin-top:20px;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">GHOSTHUB / TOOLS</div>
+  <h1>LINK MAKER</h1>
+  <p>Tạo link chuyển tiếp qua GHOST_LINK và Vượt Nhanh.</p>
+  <form id="maker">
+    <label for="destination">DESTINATION URL</label>
+    <input id="destination" type="url" placeholder="https://example.com/game-download" autocomplete="url" required>
+    <div class="error" id="error" role="alert"></div>
+    <button id="create" type="submit">TẠO LINK</button>
+  </form>
+  <section class="result" id="result" aria-live="polite">
+    <strong>Link của bạn</strong>
+    <a id="generated" target="_blank" rel="noopener noreferrer"></a>
+    <button class="copy" id="copy" type="button">SAO CHÉP LINK</button>
+  </section>
+  <small>Chỉ nhập URL HTTPS đáng tin cậy. Link được tạo là link gateway GHOST_LINK; việc chuyển tiếp qua Vượt Nhanh phụ thuộc cấu hình API phía máy chủ.</small>
+</main>
+<script>
+(() => {
+  const form = document.getElementById('maker');
+  const input = document.getElementById('destination');
+  const error = document.getElementById('error');
+  const result = document.getElementById('result');
+  const generated = document.getElementById('generated');
+  const copy = document.getElementById('copy');
+  let output = '';
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    error.textContent = '';
+    let target;
+    try { target = new URL(input.value.trim()); }
+    catch { error.textContent = 'Vui lòng nhập URL hợp lệ.'; return; }
+    if (target.protocol !== 'https:') {
+      error.textContent = 'Chỉ chấp nhận đường dẫn HTTPS.';
+      return;
+    }
+    output = 'https://jinojukai.github.io/GHOST_LINK/?url=' + encodeURIComponent(target.href);
+    generated.href = output;
+    generated.textContent = output;
+    result.classList.add('show');
+    copy.textContent = 'SAO CHÉP LINK';
+  });
+  copy.addEventListener('click', async () => {
+    if (!output) return;
+    try {
+      await navigator.clipboard.writeText(output);
+      copy.textContent = 'ĐÃ SAO CHÉP';
+    } catch {
+      copy.textContent = 'KHÔNG SAO CHÉP ĐƯỢC — HÃY CHỌN LINK';
+    }
+  });
+})();
+</script>
+</body>
+</html>
