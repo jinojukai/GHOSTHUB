@@ -1949,6 +1949,7 @@ const categories={adr:'ANDROID',ios:'IOS',pc:'PC',other:'KHÁC'};
 let games=[],activeFilter='all';
 function safeURL(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function gatewayURL(value){const target=safeURL(value);if(!target||!target.startsWith('https://'))return '';const gateway=new URL('https://jinojukai.github.io/GHOST_LINK/');gateway.searchParams.set('url',target);return gateway.toString()}
+function downloadTarget(game){for(const value of [game.download_url,game.main_url,game.backup_url]){const target=safeURL(value);if(target&&target.startsWith('https://'))return target}return ''}
 function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderFilters(){document.querySelectorAll('#categoryFilterBar [data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===activeFilter))}
 function normalizeSearch(value){return String(value??'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim()}
@@ -1990,7 +1991,7 @@ function renderGames(){
   body.append(p,reset);e.append(body);root.append(e);return;
  }
  filtered.forEach(g=>{
-  const cat=categories[g.category]||'KHÁC',url=safeURL(g.download_url||g.main_url||'');
+  const cat=categories[g.category]||'KHÁC',url=downloadTarget(g);
   const card=document.createElement('article');card.className='mod-card';
   const banner=document.createElement('div');banner.className='mod-banner-wrap';
   if(g.image_url&&safeURL(g.image_url)){const img=document.createElement('img');img.src=safeURL(g.image_url);img.alt='';banner.append(img)}
@@ -2013,7 +2014,7 @@ function openPreview(g){
  $('previewBody').replaceChildren();
  const p=document.createElement('p');p.textContent=g.description||'Chưa có mô tả.';$('previewBody').append(p);
  if(g.image_url&&safeURL(g.image_url)){const img=document.createElement('img');img.src=safeURL(g.image_url);img.alt='Ảnh xem trước';$('previewBody').append(img)}
- const url=safeURL(g.download_url||g.main_url||'');
+ const url=downloadTarget(g);
  const a=$('previewDownload');const gatewayHref=gatewayURL(url);if(gatewayHref){a.href=gatewayHref;a.target='_blank';a.rel='noopener noreferrer';a.style.display='flex'}else{a.removeAttribute('href');a.style.display='none'}
  $('previewModal').classList.add('open');
 }
